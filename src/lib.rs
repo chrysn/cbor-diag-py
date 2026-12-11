@@ -19,7 +19,7 @@ use pyo3_stub_gen::{define_stub_info_gatherer, derive::gen_stub_pyfunction};
 ///   application to process further:
 ///
 ///   >>> cbor2.loads(diag2cbor("[1, spam'eggs']", to999=True))
-///   [1, CBORTag(999, ['spam', 'eggs'])]
+///   [1, CBORTag(999, ('spam', 'eggs'))]
 ///
 /// * With ``seq=True``, `CBOR sequences`_
 ///   are tolerated:
