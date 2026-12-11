@@ -5,7 +5,7 @@
 #
 # and
 #
-# * added `cbor2 < 6` to the pip install front of every pytest
+# * added `cbor2` to the pip install front of every pytest
 # * prepend to emscripten steps, because old Python versions cause old
 #   emscripten versions and then we'd run into
 #   <https://github.com/PyO3/maturin/issues/2549> even though we really just
@@ -76,7 +76,7 @@ jobs:
           uv venv .venv
           source .venv/bin/activate
           uv pip install cbor-diag --no-index --no-deps --find-links dist --reinstall
-          uv pip install cbor-diag pytest "cbor2 < 6"
+          uv pip install cbor-diag pytest cbor2
           pytest
       - name: pytest
         if: ${{ !startsWith(matrix.platform.target, 'x86') && matrix.platform.target != 'ppc64' }}
@@ -92,7 +92,7 @@ jobs:
             set -e
             python3 -m venv .venv
             source .venv/bin/activate
-            pip install pytest "cbor2 < 6"
+            pip install pytest cbor2
             pip install cbor-diag --no-index --no-deps --find-links dist --force-reinstall
             pip install cbor-diag
             pytest
@@ -167,7 +167,7 @@ jobs:
           uv venv .venv
           source .venv/Scripts/activate
           uv pip install cbor-diag --no-index --no-deps --find-links dist --reinstall
-          uv pip install cbor-diag pytest "cbor2 < 6"
+          uv pip install cbor-diag pytest cbor2
           pytest
 
   macos:
@@ -202,7 +202,7 @@ jobs:
           uv venv .venv
           source .venv/bin/activate
           uv pip install cbor-diag --no-index --no-deps --find-links dist --reinstall
-          uv pip install cbor-diag pytest "cbor2 < 6"
+          uv pip install cbor-diag pytest cbor2
           pytest
 
   emscripten:
@@ -255,7 +255,7 @@ jobs:
           pyodide venv .venv
           source .venv/bin/activate
           pip install cbor-diag --no-index --no-deps --find-links dist --force-reinstall
-          pip install cbor-diag pytest "cbor2 < 6"
+          pip install cbor-diag pytest cbor2
           python -m pytest
 
   android:
