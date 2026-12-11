@@ -281,7 +281,7 @@ jobs:
           pyodide venv .venv
           source .venv/bin/activate
           pip install cbor-diag --no-index --no-deps --find-links dist --force-reinstall
-          pip install cbor-diag pytest
+          pip install cbor-diag pytest "cbor2 < 6"
           python -m pytest
 
   android:
