@@ -1,6 +1,12 @@
 Changelog
 =========
 
+1.2.1
+-----
+
+* Update build system dependencies (Maturin, pyo3)
+* Build ``abi3`` wheels rather than one per Python version (no changes other than enabling it in pyo3)
+
 1.2.0
 -----
 
