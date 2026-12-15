@@ -98,7 +98,7 @@ def diag2cbor(diagnostic: builtins.str, *, to999: builtins.bool = ..., seq: buil
       application to process further:
     
       >>> cbor2.loads(diag2cbor("[1, spam'eggs']", to999=True))
-      [1, CBORTag(999, ['spam', 'eggs'])]
+      [1, CBORTag(999, ('spam', 'eggs'))]
     
     * With ``seq=True``, `CBOR sequences`_
       are tolerated:

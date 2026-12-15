@@ -11,7 +11,7 @@ src/lib.rs. They are manually extracted until I've figured out why `pytest
 >>> cbor2.loads(encoded)
 {1: 'hello'}
 >>> cbor2.loads(diag2cbor("[1, spam'eggs']", to999=True))
-[1, CBORTag(999, ['spam', 'eggs'])]
+[1, CBORTag(999, ('spam', 'eggs'))]
 >>> diag2cbor("1, 2, 3", seq=True)
 b'\x01\x02\x03'
 >>> from cbor_diag import *
